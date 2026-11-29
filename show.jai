@@ -56,7 +56,7 @@ main :: () {
 }
 
 // Callback procedure for 'visit_files'. Runs each time a new file is visited.
-vistor :: (using info: *File_Visit_Info, using data: *Data) {
+vistor :: (info: *File_Visit_Info, data: *Data) {
     file : File;
     file.name  = info.short_name;
     file.index = current_dir.count;
@@ -65,7 +65,7 @@ vistor :: (using info: *File_Visit_Info, using data: *Data) {
 
     for IGNORE_FILES if equal(file.name, it) return;
 
-    if is_directory {
+    if info.is_directory {
         file.is_directory = true;
         total_dirs += 1;
 
