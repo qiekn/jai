@@ -1,5 +1,5 @@
 //
-// A tiny directory tree viewer written in C. Like tree command.
+// A tiny directory tree viewer written in Jai. Like tree command.
 //
 // Inspired by Hayyoth (https://www.youtube.com/watch?v=tiMHtc6l7xM)
 
@@ -49,14 +49,16 @@ main :: () {
     root.depth = -1;
     current_dir = *root.sub_files;
 
-    visit_files(root.name, false, *data, vistor, visit_directories=true);
+    visit_files(root.name, false, *data, visitor, visit_directories=true);
+
+    print("%\n", root.name);
     print_tree(root, root.sub_files.count);
 
     print("\n% directories, % files\n", total_dirs+1, total_files-total_dirs);
 }
 
 // Callback procedure for 'visit_files'. Runs each time a new file is visited.
-vistor :: (info: *File_Visit_Info, data: *Data) {
+visitor :: (info: *File_Visit_Info, data: *Data) {
     file : File;
     file.name  = info.short_name;
     file.index = current_dir.count;
@@ -77,7 +79,7 @@ vistor :: (info: *File_Visit_Info, data: *Data) {
         current_dir = *file.sub_files;
 
         // Recursive
-        visit_files(info.full_name, false, *new_data, vistor, visit_directories=true);
+        visit_files(info.full_name, false, *new_data, visitor, visit_directories=true);
 
         current_dir = old_dir;
     }
