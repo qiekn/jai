@@ -88,7 +88,7 @@ print_tree :: (using file : File, current_dir_count : int, prefix : string = "")
     subfile_prefix : string;
 
     if depth >= 0 {
-        // Print current indente
+        // Print current indent
         if index == current_dir_count-1 then print("└── ");
         else print("├── ");
 
