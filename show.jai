@@ -47,6 +47,7 @@ main :: () {
     root.is_directory = true;
     root.depth = -1;
 
+    data.depth = root.depth;
     data.directory = *root.sub_files;
     visit_files(root.name, false, *data, visitor, visit_directories=true);
 
