@@ -61,9 +61,10 @@ vistor :: (info: *File_Visit_Info, data: *Data) {
     file.name  = info.short_name;
     file.index = current_dir.count;
     file.depth = data.depth + 1;
-    total_files += 1;
 
     for IGNORE_FILES if equal(file.name, it) return;
+
+    total_files += 1;
 
     if info.is_directory {
         file.is_directory = true;
